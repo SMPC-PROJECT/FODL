@@ -1,0 +1,629 @@
+<?xml version="1.0" encoding="utf-8"?>
+<definitions xmlns:tns="urn:microsoft-dynamics-schemas/codeunit/NavAccess" targetNamespace="urn:microsoft-dynamics-schemas/codeunit/NavAccess" xmlns="http://schemas.xmlsoap.org/wsdl/">
+  <types>
+    <schema xmlns:tns="urn:microsoft-dynamics-nav/xmlports/x50199" elementFormDefault="qualified" targetNamespace="urn:microsoft-dynamics-nav/xmlports/x50199" xmlns="http://www.w3.org/2001/XMLSchema">
+      <complexType name="Equipment">
+        <sequence>
+          <element minOccurs="1" maxOccurs="1" name="No" type="string" />
+          <element minOccurs="1" maxOccurs="1" name="Name" type="string" />
+          <element minOccurs="1" maxOccurs="1" name="Blocked" type="string" />
+          <element minOccurs="1" maxOccurs="1" name="ModelNo" type="string" />
+          <element minOccurs="1" maxOccurs="1" name="DeptCode" type="string" />
+        </sequence>
+      </complexType>
+      <complexType name="JRVNAVData" mixed="true">
+        <sequence>
+          <element minOccurs="1" maxOccurs="unbounded" name="Equipment" type="tns:Equipment" />
+        </sequence>
+      </complexType>
+      <element name="JRVNAVData" type="tns:JRVNAVData" />
+    </schema>
+    <schema xmlns:tns="urn:microsoft-dynamics-nav/xmlports/x50100" elementFormDefault="qualified" targetNamespace="urn:microsoft-dynamics-nav/xmlports/x50100" xmlns="http://www.w3.org/2001/XMLSchema">
+      <complexType name="PurchInvoice">
+        <sequence>
+          <element minOccurs="1" maxOccurs="1" name="APTNo" type="string" />
+          <element minOccurs="1" maxOccurs="1" name="AmountIncludingVAT" type="string" />
+          <element minOccurs="1" maxOccurs="1" name="WHT" type="string" />
+          <element minOccurs="1" maxOccurs="1" name="PPINPosting" type="string" />
+          <element minOccurs="1" maxOccurs="1" name="PPINNo" type="string" />
+        </sequence>
+      </complexType>
+      <complexType name="CheckLedgerEntry">
+        <sequence>
+          <element minOccurs="1" maxOccurs="1" default="0" name="CheckEntryNo" type="int" />
+          <element minOccurs="1" maxOccurs="1" name="CheckPostingDate" type="string" />
+          <element minOccurs="1" maxOccurs="1" name="CheckNo" type="string" />
+          <element minOccurs="1" maxOccurs="1" name="CheckDate" type="string" />
+          <element minOccurs="1" maxOccurs="1" name="CheckAmount" type="string" />
+          <element minOccurs="1" maxOccurs="1" name="CheckOR" type="string" />
+          <element minOccurs="1" maxOccurs="1" name="CheckORDate" type="string" />
+          <element minOccurs="1" maxOccurs="1" name="EntryStatus" type="string" />
+          <element minOccurs="1" maxOccurs="1" name="BankAccountNo" type="string" />
+          <element minOccurs="1" maxOccurs="1" name="Description" type="string" />
+          <element minOccurs="1" maxOccurs="1" name="UserID" type="string" />
+        </sequence>
+      </complexType>
+      <complexType name="HandshakeRegister">
+        <sequence>
+          <element minOccurs="1" maxOccurs="1" default="0" name="TableID" type="int" />
+          <element minOccurs="1" maxOccurs="1" name="Company" type="string" />
+          <element minOccurs="1" maxOccurs="1" name="HandshakeType" type="string" />
+          <element minOccurs="1" maxOccurs="1" default="0" name="EntryNo" type="int" />
+          <element minOccurs="1" maxOccurs="1" name="APTNo2" type="string" />
+          <element minOccurs="1" maxOccurs="1" name="DateNTimeCreate" type="string" />
+          <element minOccurs="1" maxOccurs="unbounded" name="PurchInvoice" type="tns:PurchInvoice" />
+          <element minOccurs="1" maxOccurs="unbounded" name="CheckLedgerEntry" type="tns:CheckLedgerEntry" />
+        </sequence>
+      </complexType>
+      <complexType name="JRVExportData" mixed="true">
+        <sequence>
+          <element minOccurs="1" maxOccurs="unbounded" name="HandshakeRegister" type="tns:HandshakeRegister" />
+        </sequence>
+      </complexType>
+      <element name="JRVExportData" type="tns:JRVExportData" />
+    </schema>
+    <schema xmlns:tns="urn:microsoft-dynamics-nav/xmlports/x50101" elementFormDefault="qualified" targetNamespace="urn:microsoft-dynamics-nav/xmlports/x50101" xmlns="http://www.w3.org/2001/XMLSchema">
+      <complexType name="PostedPurchaseInvoices">
+        <sequence>
+          <element minOccurs="1" maxOccurs="1" name="No" type="string" />
+          <element minOccurs="1" maxOccurs="1" name="AmountIncludingVAT" type="string" />
+          <element minOccurs="1" maxOccurs="1" name="WHT" type="string" />
+          <element minOccurs="1" maxOccurs="1" name="PostingDate" type="string" />
+          <element minOccurs="1" maxOccurs="1" name="PONo" type="string" />
+          <element minOccurs="1" maxOccurs="1" name="Terms" type="string" />
+          <element minOccurs="1" maxOccurs="1" name="DueDate" type="string" />
+          <element minOccurs="1" maxOccurs="1" name="CreationDate" type="string" />
+        </sequence>
+      </complexType>
+      <complexType name="HandshakeRegister">
+        <sequence>
+          <element minOccurs="1" maxOccurs="1" name="APTNo" type="string" />
+          <element minOccurs="1" maxOccurs="1" name="Company" type="string" />
+          <element minOccurs="1" maxOccurs="1" name="DateNTimeCreate" type="string" />
+          <element minOccurs="1" maxOccurs="1" default="0" name="EntryNo" type="int" />
+          <element minOccurs="1" maxOccurs="1" name="ForRecording" type="string" />
+          <element minOccurs="1" maxOccurs="unbounded" name="PostedPurchaseInvoices" type="tns:PostedPurchaseInvoices" />
+        </sequence>
+      </complexType>
+      <complexType name="JRVExportPPIN" mixed="true">
+        <sequence>
+          <element minOccurs="1" maxOccurs="unbounded" name="HandshakeRegister" type="tns:HandshakeRegister" />
+        </sequence>
+      </complexType>
+      <element name="JRVExportPPIN" type="tns:JRVExportPPIN" />
+    </schema>
+    <schema xmlns:tns="urn:microsoft-dynamics-nav/xmlports/x50107" elementFormDefault="qualified" targetNamespace="urn:microsoft-dynamics-nav/xmlports/x50107" xmlns="http://www.w3.org/2001/XMLSchema">
+      <complexType name="VendorLedgerEntry">
+        <sequence>
+          <element minOccurs="1" maxOccurs="1" name="APTNo" type="string" />
+          <element minOccurs="1" maxOccurs="1" name="PostingDate" type="string" />
+          <element minOccurs="1" maxOccurs="1" name="ExternalDocumentNo" type="string" />
+          <element minOccurs="1" maxOccurs="1" default="0" name="EntryNo" type="int" />
+          <element minOccurs="1" maxOccurs="1" name="Amount" type="string" />
+          <element minOccurs="1" maxOccurs="1" name="DocumentNo" type="string" />
+        </sequence>
+      </complexType>
+      <complexType name="PurchaseJournalExport" mixed="true">
+        <sequence>
+          <element minOccurs="1" maxOccurs="unbounded" name="VendorLedgerEntry" type="tns:VendorLedgerEntry" />
+        </sequence>
+      </complexType>
+      <element name="PurchaseJournalExport" type="tns:PurchaseJournalExport" />
+    </schema>
+    <schema xmlns:tns="urn:microsoft-dynamics-nav/xmlports/x50200" elementFormDefault="qualified" targetNamespace="urn:microsoft-dynamics-nav/xmlports/x50200" xmlns="http://www.w3.org/2001/XMLSchema">
+      <complexType name="Item">
+        <sequence>
+          <element minOccurs="1" maxOccurs="1" name="No" type="string" />
+          <element minOccurs="1" maxOccurs="1" name="Description" type="string" />
+          <element minOccurs="1" maxOccurs="1" name="Blocked" type="string" />
+          <element minOccurs="1" maxOccurs="1" name="Description2" type="string" />
+          <element minOccurs="1" maxOccurs="1" name="ItemCategoryCode" type="string" />
+        </sequence>
+      </complexType>
+      <complexType name="JRVNavItem" mixed="true">
+        <sequence>
+          <element minOccurs="1" maxOccurs="unbounded" name="Item" type="tns:Item" />
+        </sequence>
+      </complexType>
+      <element name="JRVNavItem" type="tns:JRVNavItem" />
+    </schema>
+    <schema xmlns:tns="urn:microsoft-dynamics-nav/xmlports/x50201" elementFormDefault="qualified" targetNamespace="urn:microsoft-dynamics-nav/xmlports/x50201" xmlns="http://www.w3.org/2001/XMLSchema">
+      <complexType name="Dimension">
+        <sequence>
+          <element minOccurs="1" maxOccurs="1" name="DimnsionCode" type="string" />
+          <element minOccurs="1" maxOccurs="1" name="Code" type="string" />
+          <element minOccurs="1" maxOccurs="1" name="Name" type="string" />
+          <element minOccurs="1" maxOccurs="1" name="Blocked" type="string" />
+        </sequence>
+      </complexType>
+      <complexType name="JRVNAVEqNos" mixed="true">
+        <sequence>
+          <element minOccurs="1" maxOccurs="unbounded" name="Dimension" type="tns:Dimension" />
+        </sequence>
+      </complexType>
+      <element name="JRVNAVEqNos" type="tns:JRVNAVEqNos" />
+    </schema>
+    <schema elementFormDefault="qualified" targetNamespace="urn:microsoft-dynamics-schemas/codeunit/NavAccess" xmlns="http://www.w3.org/2001/XMLSchema">
+      <element name="ForFODLEquipment">
+        <complexType>
+          <sequence>
+            <element xmlns:q1="urn:microsoft-dynamics-nav/xmlports/x50199" minOccurs="1" maxOccurs="1" name="fODLData" type="q1:JRVNAVData" />
+          </sequence>
+        </complexType>
+      </element>
+      <element name="ForFODLEquipment_Result">
+        <complexType>
+          <sequence>
+            <element xmlns:q2="urn:microsoft-dynamics-nav/xmlports/x50199" minOccurs="1" maxOccurs="1" name="fODLData" type="q2:JRVNAVData" />
+          </sequence>
+        </complexType>
+      </element>
+      <element name="UserAcess">
+        <complexType>
+          <sequence>
+            <element minOccurs="1" maxOccurs="1" name="username" type="string" />
+            <element minOccurs="1" maxOccurs="1" name="roleId" type="string" />
+            <element minOccurs="1" maxOccurs="1" name="companyName" type="string" />
+          </sequence>
+        </complexType>
+      </element>
+      <element name="UserAcess_Result">
+        <complexType>
+          <sequence>
+            <element minOccurs="1" maxOccurs="1" name="return_value" type="string" />
+          </sequence>
+        </complexType>
+      </element>
+      <element name="InsertUser">
+        <complexType>
+          <sequence>
+            <element minOccurs="1" maxOccurs="1" name="username" type="string" />
+            <element minOccurs="1" maxOccurs="1" name="fullname" type="string" />
+            <element minOccurs="1" maxOccurs="1" name="expirydate" type="string" />
+            <element minOccurs="1" maxOccurs="1" name="request_type" type="string" />
+          </sequence>
+        </complexType>
+      </element>
+      <element name="InsertUser_Result">
+        <complexType>
+          <sequence>
+            <element minOccurs="1" maxOccurs="1" name="return_value" type="string" />
+          </sequence>
+        </complexType>
+      </element>
+      <element name="DeleteRole">
+        <complexType>
+          <sequence>
+            <element minOccurs="1" maxOccurs="1" name="username" type="string" />
+            <element minOccurs="1" maxOccurs="1" name="roleId" type="string" />
+            <element minOccurs="1" maxOccurs="1" name="companyName" type="string" />
+          </sequence>
+        </complexType>
+      </element>
+      <element name="DeleteRole_Result">
+        <complexType>
+          <sequence>
+            <element minOccurs="1" maxOccurs="1" name="return_value" type="string" />
+          </sequence>
+        </complexType>
+      </element>
+      <element name="DeactivateUser">
+        <complexType>
+          <sequence>
+            <element minOccurs="1" maxOccurs="1" name="username" type="string" />
+          </sequence>
+        </complexType>
+      </element>
+      <element name="DeactivateUser_Result">
+        <complexType>
+          <sequence>
+            <element minOccurs="1" maxOccurs="1" name="return_value" type="string" />
+          </sequence>
+        </complexType>
+      </element>
+      <element name="ResourceLeave">
+        <complexType>
+          <sequence>
+            <element minOccurs="1" maxOccurs="1" name="empNo" type="string" />
+            <element minOccurs="1" maxOccurs="1" name="filedHrs" type="decimal" />
+            <element minOccurs="1" maxOccurs="1" name="leaveDate" type="date" />
+            <element minOccurs="1" maxOccurs="1" name="leavTypeCode" type="string" />
+            <element minOccurs="1" maxOccurs="1" name="leaveDetNo" type="int" />
+            <element minOccurs="1" maxOccurs="1" name="isCancel" type="boolean" />
+          </sequence>
+        </complexType>
+      </element>
+      <element name="ResourceLeave_Result">
+        <complexType>
+          <sequence>
+            <element minOccurs="1" maxOccurs="1" name="return_value" type="string" />
+          </sequence>
+        </complexType>
+      </element>
+      <element name="ConvertLeaveToNumber">
+        <complexType>
+          <sequence>
+            <element minOccurs="1" maxOccurs="1" name="jNumber" type="string" />
+          </sequence>
+        </complexType>
+      </element>
+      <element name="ConvertLeaveToNumber_Result">
+        <complexType>
+          <sequence>
+            <element minOccurs="1" maxOccurs="1" name="return_value" type="decimal" />
+          </sequence>
+        </complexType>
+      </element>
+      <element name="GetAPCheck">
+        <complexType>
+          <sequence>
+            <element xmlns:q3="urn:microsoft-dynamics-nav/xmlports/x50100" minOccurs="1" maxOccurs="1" name="aPTCheck" type="q3:JRVExportData" />
+          </sequence>
+        </complexType>
+      </element>
+      <element name="GetAPCheck_Result">
+        <complexType>
+          <sequence>
+            <element xmlns:q4="urn:microsoft-dynamics-nav/xmlports/x50100" minOccurs="1" maxOccurs="1" name="aPTCheck" type="q4:JRVExportData" />
+          </sequence>
+        </complexType>
+      </element>
+      <element name="GETPPIN">
+        <complexType>
+          <sequence>
+            <element xmlns:q5="urn:microsoft-dynamics-nav/xmlports/x50101" minOccurs="1" maxOccurs="1" name="aPTPPIN" type="q5:JRVExportPPIN" />
+          </sequence>
+        </complexType>
+      </element>
+      <element name="GETPPIN_Result">
+        <complexType>
+          <sequence>
+            <element xmlns:q6="urn:microsoft-dynamics-nav/xmlports/x50101" minOccurs="1" maxOccurs="1" name="aPTPPIN" type="q6:JRVExportPPIN" />
+          </sequence>
+        </complexType>
+      </element>
+      <element name="UpdateHandshake">
+        <complexType>
+          <sequence>
+            <element minOccurs="1" maxOccurs="1" name="entryNo" type="int" />
+          </sequence>
+        </complexType>
+      </element>
+      <element name="UpdateHandshake_Result">
+        <complexType>
+          <sequence />
+        </complexType>
+      </element>
+      <element name="GETPostedPurchaseJournal">
+        <complexType>
+          <sequence>
+            <element xmlns:q7="urn:microsoft-dynamics-nav/xmlports/x50107" minOccurs="1" maxOccurs="1" name="aPTJournal" type="q7:PurchaseJournalExport" />
+          </sequence>
+        </complexType>
+      </element>
+      <element name="GETPostedPurchaseJournal_Result">
+        <complexType>
+          <sequence>
+            <element xmlns:q8="urn:microsoft-dynamics-nav/xmlports/x50107" minOccurs="1" maxOccurs="1" name="aPTJournal" type="q8:PurchaseJournalExport" />
+          </sequence>
+        </complexType>
+      </element>
+      <element name="UpdatePostedPurchaseJournal">
+        <complexType>
+          <sequence>
+            <element minOccurs="1" maxOccurs="1" name="entryNo" type="int" />
+          </sequence>
+        </complexType>
+      </element>
+      <element name="UpdatePostedPurchaseJournal_Result">
+        <complexType>
+          <sequence />
+        </complexType>
+      </element>
+      <element name="ForFODLItem">
+        <complexType>
+          <sequence>
+            <element xmlns:q9="urn:microsoft-dynamics-nav/xmlports/x50200" minOccurs="1" maxOccurs="1" name="fODLData" type="q9:JRVNavItem" />
+          </sequence>
+        </complexType>
+      </element>
+      <element name="ForFODLItem_Result">
+        <complexType>
+          <sequence>
+            <element xmlns:q10="urn:microsoft-dynamics-nav/xmlports/x50200" minOccurs="1" maxOccurs="1" name="fODLData" type="q10:JRVNavItem" />
+          </sequence>
+        </complexType>
+      </element>
+      <element name="ForFODLDimEQNos">
+        <complexType>
+          <sequence>
+            <element xmlns:q11="urn:microsoft-dynamics-nav/xmlports/x50201" minOccurs="1" maxOccurs="1" name="fODLData" type="q11:JRVNAVEqNos" />
+          </sequence>
+        </complexType>
+      </element>
+      <element name="ForFODLDimEQNos_Result">
+        <complexType>
+          <sequence>
+            <element xmlns:q12="urn:microsoft-dynamics-nav/xmlports/x50201" minOccurs="1" maxOccurs="1" name="fODLData" type="q12:JRVNAVEqNos" />
+          </sequence>
+        </complexType>
+      </element>
+    </schema>
+  </types>
+  <message name="ForFODLEquipment">
+    <part name="parameters" element="tns:ForFODLEquipment" />
+  </message>
+  <message name="ForFODLEquipment_Result">
+    <part name="parameters" element="tns:ForFODLEquipment_Result" />
+  </message>
+  <message name="UserAcess">
+    <part name="parameters" element="tns:UserAcess" />
+  </message>
+  <message name="UserAcess_Result">
+    <part name="parameters" element="tns:UserAcess_Result" />
+  </message>
+  <message name="InsertUser">
+    <part name="parameters" element="tns:InsertUser" />
+  </message>
+  <message name="InsertUser_Result">
+    <part name="parameters" element="tns:InsertUser_Result" />
+  </message>
+  <message name="DeleteRole">
+    <part name="parameters" element="tns:DeleteRole" />
+  </message>
+  <message name="DeleteRole_Result">
+    <part name="parameters" element="tns:DeleteRole_Result" />
+  </message>
+  <message name="DeactivateUser">
+    <part name="parameters" element="tns:DeactivateUser" />
+  </message>
+  <message name="DeactivateUser_Result">
+    <part name="parameters" element="tns:DeactivateUser_Result" />
+  </message>
+  <message name="ResourceLeave">
+    <part name="parameters" element="tns:ResourceLeave" />
+  </message>
+  <message name="ResourceLeave_Result">
+    <part name="parameters" element="tns:ResourceLeave_Result" />
+  </message>
+  <message name="ConvertLeaveToNumber">
+    <part name="parameters" element="tns:ConvertLeaveToNumber" />
+  </message>
+  <message name="ConvertLeaveToNumber_Result">
+    <part name="parameters" element="tns:ConvertLeaveToNumber_Result" />
+  </message>
+  <message name="GetAPCheck">
+    <part name="parameters" element="tns:GetAPCheck" />
+  </message>
+  <message name="GetAPCheck_Result">
+    <part name="parameters" element="tns:GetAPCheck_Result" />
+  </message>
+  <message name="GETPPIN">
+    <part name="parameters" element="tns:GETPPIN" />
+  </message>
+  <message name="GETPPIN_Result">
+    <part name="parameters" element="tns:GETPPIN_Result" />
+  </message>
+  <message name="UpdateHandshake">
+    <part name="parameters" element="tns:UpdateHandshake" />
+  </message>
+  <message name="UpdateHandshake_Result">
+    <part name="parameters" element="tns:UpdateHandshake_Result" />
+  </message>
+  <message name="GETPostedPurchaseJournal">
+    <part name="parameters" element="tns:GETPostedPurchaseJournal" />
+  </message>
+  <message name="GETPostedPurchaseJournal_Result">
+    <part name="parameters" element="tns:GETPostedPurchaseJournal_Result" />
+  </message>
+  <message name="UpdatePostedPurchaseJournal">
+    <part name="parameters" element="tns:UpdatePostedPurchaseJournal" />
+  </message>
+  <message name="UpdatePostedPurchaseJournal_Result">
+    <part name="parameters" element="tns:UpdatePostedPurchaseJournal_Result" />
+  </message>
+  <message name="ForFODLItem">
+    <part name="parameters" element="tns:ForFODLItem" />
+  </message>
+  <message name="ForFODLItem_Result">
+    <part name="parameters" element="tns:ForFODLItem_Result" />
+  </message>
+  <message name="ForFODLDimEQNos">
+    <part name="parameters" element="tns:ForFODLDimEQNos" />
+  </message>
+  <message name="ForFODLDimEQNos_Result">
+    <part name="parameters" element="tns:ForFODLDimEQNos_Result" />
+  </message>
+  <portType name="NavAccess_Port">
+    <operation name="ForFODLEquipment">
+      <input name="ForFODLEquipment" message="tns:ForFODLEquipment" />
+      <output name="ForFODLEquipment_Result" message="tns:ForFODLEquipment_Result" />
+    </operation>
+    <operation name="UserAcess">
+      <input name="UserAcess" message="tns:UserAcess" />
+      <output name="UserAcess_Result" message="tns:UserAcess_Result" />
+    </operation>
+    <operation name="InsertUser">
+      <input name="InsertUser" message="tns:InsertUser" />
+      <output name="InsertUser_Result" message="tns:InsertUser_Result" />
+    </operation>
+    <operation name="DeleteRole">
+      <input name="DeleteRole" message="tns:DeleteRole" />
+      <output name="DeleteRole_Result" message="tns:DeleteRole_Result" />
+    </operation>
+    <operation name="DeactivateUser">
+      <input name="DeactivateUser" message="tns:DeactivateUser" />
+      <output name="DeactivateUser_Result" message="tns:DeactivateUser_Result" />
+    </operation>
+    <operation name="ResourceLeave">
+      <input name="ResourceLeave" message="tns:ResourceLeave" />
+      <output name="ResourceLeave_Result" message="tns:ResourceLeave_Result" />
+    </operation>
+    <operation name="ConvertLeaveToNumber">
+      <input name="ConvertLeaveToNumber" message="tns:ConvertLeaveToNumber" />
+      <output name="ConvertLeaveToNumber_Result" message="tns:ConvertLeaveToNumber_Result" />
+    </operation>
+    <operation name="GetAPCheck">
+      <input name="GetAPCheck" message="tns:GetAPCheck" />
+      <output name="GetAPCheck_Result" message="tns:GetAPCheck_Result" />
+    </operation>
+    <operation name="GETPPIN">
+      <input name="GETPPIN" message="tns:GETPPIN" />
+      <output name="GETPPIN_Result" message="tns:GETPPIN_Result" />
+    </operation>
+    <operation name="UpdateHandshake">
+      <input name="UpdateHandshake" message="tns:UpdateHandshake" />
+      <output name="UpdateHandshake_Result" message="tns:UpdateHandshake_Result" />
+    </operation>
+    <operation name="GETPostedPurchaseJournal">
+      <input name="GETPostedPurchaseJournal" message="tns:GETPostedPurchaseJournal" />
+      <output name="GETPostedPurchaseJournal_Result" message="tns:GETPostedPurchaseJournal_Result" />
+    </operation>
+    <operation name="UpdatePostedPurchaseJournal">
+      <input name="UpdatePostedPurchaseJournal" message="tns:UpdatePostedPurchaseJournal" />
+      <output name="UpdatePostedPurchaseJournal_Result" message="tns:UpdatePostedPurchaseJournal_Result" />
+    </operation>
+    <operation name="ForFODLItem">
+      <input name="ForFODLItem" message="tns:ForFODLItem" />
+      <output name="ForFODLItem_Result" message="tns:ForFODLItem_Result" />
+    </operation>
+    <operation name="ForFODLDimEQNos">
+      <input name="ForFODLDimEQNos" message="tns:ForFODLDimEQNos" />
+      <output name="ForFODLDimEQNos_Result" message="tns:ForFODLDimEQNos_Result" />
+    </operation>
+  </portType>
+  <binding name="NavAccess_Binding" type="tns:NavAccess_Port">
+    <binding transport="http://schemas.xmlsoap.org/soap/http" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+    <operation name="ForFODLEquipment">
+      <operation soapAction="urn:microsoft-dynamics-schemas/codeunit/NavAccess:ForFODLEquipment" style="document" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      <input name="ForFODLEquipment">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </input>
+      <output name="ForFODLEquipment_Result">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </output>
+    </operation>
+    <operation name="UserAcess">
+      <operation soapAction="urn:microsoft-dynamics-schemas/codeunit/NavAccess:UserAcess" style="document" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      <input name="UserAcess">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </input>
+      <output name="UserAcess_Result">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </output>
+    </operation>
+    <operation name="InsertUser">
+      <operation soapAction="urn:microsoft-dynamics-schemas/codeunit/NavAccess:InsertUser" style="document" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      <input name="InsertUser">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </input>
+      <output name="InsertUser_Result">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </output>
+    </operation>
+    <operation name="DeleteRole">
+      <operation soapAction="urn:microsoft-dynamics-schemas/codeunit/NavAccess:DeleteRole" style="document" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      <input name="DeleteRole">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </input>
+      <output name="DeleteRole_Result">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </output>
+    </operation>
+    <operation name="DeactivateUser">
+      <operation soapAction="urn:microsoft-dynamics-schemas/codeunit/NavAccess:DeactivateUser" style="document" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      <input name="DeactivateUser">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </input>
+      <output name="DeactivateUser_Result">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </output>
+    </operation>
+    <operation name="ResourceLeave">
+      <operation soapAction="urn:microsoft-dynamics-schemas/codeunit/NavAccess:ResourceLeave" style="document" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      <input name="ResourceLeave">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </input>
+      <output name="ResourceLeave_Result">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </output>
+    </operation>
+    <operation name="ConvertLeaveToNumber">
+      <operation soapAction="urn:microsoft-dynamics-schemas/codeunit/NavAccess:ConvertLeaveToNumber" style="document" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      <input name="ConvertLeaveToNumber">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </input>
+      <output name="ConvertLeaveToNumber_Result">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </output>
+    </operation>
+    <operation name="GetAPCheck">
+      <operation soapAction="urn:microsoft-dynamics-schemas/codeunit/NavAccess:GetAPCheck" style="document" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      <input name="GetAPCheck">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </input>
+      <output name="GetAPCheck_Result">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </output>
+    </operation>
+    <operation name="GETPPIN">
+      <operation soapAction="urn:microsoft-dynamics-schemas/codeunit/NavAccess:GETPPIN" style="document" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      <input name="GETPPIN">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </input>
+      <output name="GETPPIN_Result">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </output>
+    </operation>
+    <operation name="UpdateHandshake">
+      <operation soapAction="urn:microsoft-dynamics-schemas/codeunit/NavAccess:UpdateHandshake" style="document" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      <input name="UpdateHandshake">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </input>
+      <output name="UpdateHandshake_Result">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </output>
+    </operation>
+    <operation name="GETPostedPurchaseJournal">
+      <operation soapAction="urn:microsoft-dynamics-schemas/codeunit/NavAccess:GETPostedPurchaseJournal" style="document" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      <input name="GETPostedPurchaseJournal">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </input>
+      <output name="GETPostedPurchaseJournal_Result">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </output>
+    </operation>
+    <operation name="UpdatePostedPurchaseJournal">
+      <operation soapAction="urn:microsoft-dynamics-schemas/codeunit/NavAccess:UpdatePostedPurchaseJournal" style="document" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      <input name="UpdatePostedPurchaseJournal">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </input>
+      <output name="UpdatePostedPurchaseJournal_Result">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </output>
+    </operation>
+    <operation name="ForFODLItem">
+      <operation soapAction="urn:microsoft-dynamics-schemas/codeunit/NavAccess:ForFODLItem" style="document" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      <input name="ForFODLItem">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </input>
+      <output name="ForFODLItem_Result">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </output>
+    </operation>
+    <operation name="ForFODLDimEQNos">
+      <operation soapAction="urn:microsoft-dynamics-schemas/codeunit/NavAccess:ForFODLDimEQNos" style="document" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      <input name="ForFODLDimEQNos">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </input>
+      <output name="ForFODLDimEQNos_Result">
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </output>
+    </operation>
+  </binding>
+  <service name="NavAccess">
+    <port name="NavAccess_Port" binding="tns:NavAccess_Binding">
+      <address location="http://aprodite.semiraramining.net:7057/BC130_SMPC_TEST/WS/Semirara/Codeunit/NavAccess" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+    </port>
+  </service>
+</definitions>
