@@ -100,4 +100,54 @@ namespace FODLSystem.Models
         public DateTime ErrorDate { get; set; }
         public string ErrMessage { get; set; }
     }
+
+    #region VIEWMODEL
+    public class Shift
+    {
+        public int apiMidShiftId { get; set; }
+        public DateTime apiMidShiftDatetime { get; set; }
+        public string referenceNo { get; set; }
+        public string shift { get; set; }
+        public DateTime createdDate { get; set; }
+        public string createdBy { get; set; }
+        public string status { get; set; }
+        public string dispenserCode { get; set; }
+        public string lubeTruckCode { get; set; }
+        public DateTime transactionDate { get; set; }
+        public int id { get; set; }
+        public DateTime originalDate { get; set; }
+
+    }
+    class BSItem
+    {
+        public string apiMidItemId { get; set; }
+        public DateTime? apiMidItemDatetime { get; set; }
+        public DateTime timeInput { get; set; }
+        public string itemNo { get; set; }
+        public string componentCode { get; set; }
+        public decimal quantity { get; set; }
+        public string detailNo { get; set; }
+        public string status { get; set; }
+        public int id { get; set; }
+        public string createdBy { get; set; }
+        public string referenceNo { get; set; }
+    }
+    public class BSEquipment
+    {
+        public string apiMidEquipmentId { get; set; }
+        public DateTime? apiMidEquipmentDatetime { get; set; }
+        public DateTime? createdDate { get; set; }
+        public string equipmentNo { get; set; }
+        public string locationNo { get; set; }
+        public string referenceNo { get; set; }
+        public string status { get; set; }
+        public decimal? smr { get; set; }
+        public string signature { get; set; }
+        public int id { get; set; }
+        public string createdBy { get; set; }
+        public string driverIdNumber { get; set; }
+        public string detailNo { get; set; }
+        public string apiSrcEquipmentId { get; set; }
+    }
+    #endregion
 }

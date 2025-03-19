@@ -63,3 +63,17 @@ D:\Live Project 02212024\Live Project\FODL\iNTEGRATION\BZMART\WebService\obj\Deb
 D:\Live Project 02212024\Live Project\FODL\iNTEGRATION\BZMART\WebService\obj\Debug\WebService.csproj.CopyComplete
 D:\Live Project 02212024\Live Project\FODL\iNTEGRATION\BZMART\WebService\obj\Debug\WebService.exe
 D:\Live Project 02212024\Live Project\FODL\iNTEGRATION\BZMART\WebService\obj\Debug\WebService.pdb
+D:\SYSTEMS\FODL\Integration\BZMART\WebService\bin\Debug\WebService.exe.config
+D:\SYSTEMS\FODL\Integration\BZMART\WebService\bin\Debug\WebService.exe
+D:\SYSTEMS\FODL\Integration\BZMART\WebService\bin\Debug\WebService.pdb
+D:\SYSTEMS\FODL\Integration\BZMART\WebService\bin\Debug\EntityFramework.dll
+D:\SYSTEMS\FODL\Integration\BZMART\WebService\bin\Debug\EntityFramework.SqlServer.dll
+D:\SYSTEMS\FODL\Integration\BZMART\WebService\bin\Debug\Newtonsoft.Json.dll
+D:\SYSTEMS\FODL\Integration\BZMART\WebService\bin\Debug\EntityFramework.xml
+D:\SYSTEMS\FODL\Integration\BZMART\WebService\bin\Debug\EntityFramework.SqlServer.xml
+D:\SYSTEMS\FODL\Integration\BZMART\WebService\bin\Debug\Newtonsoft.Json.xml
+D:\SYSTEMS\FODL\Integration\BZMART\WebService\obj\Debug\WebService.csproj.CoreCompileInputs.cache
+D:\SYSTEMS\FODL\Integration\BZMART\WebService\obj\Debug\WebService.csproj.CopyComplete
+D:\SYSTEMS\FODL\Integration\BZMART\WebService\obj\Debug\WebService.exe
+D:\SYSTEMS\FODL\Integration\BZMART\WebService\obj\Debug\WebService.pdb
+D:\SYSTEMS\FODL\Integration\BZMART\WebService\obj\Debug\WebService.csprojAssemblyReference.cache

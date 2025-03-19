@@ -25,5 +25,6 @@ namespace WebService
         public DbSet<Equipment> Equipments { get; set; }
         public DbSet<Location> Locations { get; set; }
         public DbSet<Component> Components { get; set; }
+
     }
 }

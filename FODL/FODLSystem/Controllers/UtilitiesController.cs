@@ -1415,6 +1415,12 @@ namespace FODLSystem.Controllers
                                             saveCount++;
                                             _context.Entry(det).State = EntityState.Modified;
                                             _context.SaveChanges();
+
+                                            _fuelOils.Status = "Partially Transferred";
+                                            _fuelOils.BatchName = _fuelOils.BatchName == null ? batchno : _fuelOils.BatchName.Contains(batchno) ? _fuelOils.BatchName : (_fuelOils.BatchName + ", " + batchno).Trim();
+                                            _context.Entry(_fuelOils).State = EntityState.Modified;
+                                            _context.SaveChanges();
+
                                         }
                                     }
                                     else

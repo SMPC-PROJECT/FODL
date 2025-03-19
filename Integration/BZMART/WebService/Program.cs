@@ -22,7 +22,9 @@ namespace WebService
         public static AppContext db = new AppContext();
         // Creates a TextInfo based on the "en-US" culture.
         public static TextInfo myTI = new CultureInfo("en-US", false).TextInfo;
-       
+        public static string errorMessage = "";
+        public static int errId = 0;
+        public static int  Addedcount =0;
         static void Main(string[] args)
         {
 
@@ -36,10 +38,30 @@ namespace WebService
             //ShiftReq.Credentials = new NetworkCredential("bsmartfodl", "gu1@72%1A3Pb");
             //Stream requestStream = ShiftReq.GetRequestStream();
             //requestStream.Close();
+            errorMessage = "";
+            errId = 0;
+            var bsmartE = new BSmartError
+            {
+                ErrorDate = DateTime.Now,
+                ErrMessage = "Waiting to complete"
+            };
+            db.Entry(bsmartE).State = EntityState.Added;
+            db.SaveChanges();
 
+            errId = bsmartE.Id;
 
 
             GetBizMartData();
+
+
+            var bs = db.BSmartErrors.FirstOrDefault(r=>r.Id == errId);
+            if (bs != null)
+            {
+                bs.ErrMessage = Addedcount==0? errorMessage + " 0 record": errorMessage;
+                db.Entry(bs).State = EntityState.Modified;
+                db.SaveChanges();
+            }
+
 
             //var bshift = db.BSmartShifts.Where(r=>r.DispenserName==null).ToList();
             //if (bshift != null)
@@ -80,8 +102,8 @@ namespace WebService
             {
                // System.IO.StreamWriter wShift = new System.IO.StreamWriter(@"D:\BSmartShiftWOEq.txt");
 
-                Console.WriteLine("Collecting all BSmart Data....");
-
+               // Console.WriteLine("Connecting to BSmart....");
+                errorMessage = "Connecting to BSmart....";
                 ServicePointManager.ServerCertificateValidationCallback = (s, c, ch, ssl) =>
                 {
                     return true;
@@ -111,7 +133,7 @@ namespace WebService
 
                 //var BSmartEquipmentId = db.BSmartEquipments.Select(p => p.OldId).DefaultIfEmpty(0).Max();
 
-                Console.WriteLine("Collecting all BSmartEquipments Data....");
+                //Console.WriteLine("Collecting all BSmartEquipments Data....");
                 List<BSEquipment> equipment;
                 WebRequest req2 = WebRequest.Create(@"https://203.177.41.210/EquipmentsByFlag?token=ef4372e23ce89967801809d2d6569c4b3719ef3bbe4e73866eb0712932f8693d&flag=0");
                 req2.Method = "GET";
@@ -134,7 +156,7 @@ namespace WebService
               
                 // var BSmartItemsId = db.BSmartItems.Select(p => p.OldId).DefaultIfEmpty(0).Max();
 
-                Console.WriteLine("Collecting all BSmartItems Data....");
+               // Console.WriteLine("Collecting all BSmartItems Data....");
                 List<BSItem> items;
                 WebRequest req = WebRequest.Create(@"https://203.177.41.210/ItemsByFlag?token=ef4372e23ce89967801809d2d6569c4b3719ef3bbe4e73866eb0712932f8693d&flag=0");
                 req.Method = "GET";
@@ -160,6 +182,7 @@ namespace WebService
                     shifts = shifts.OrderBy(r => r.id).Where(r=>r.referenceNo != null).ToList();
                     foreach (var f in shifts)
                     {
+                        errorMessage = "Collecting all BSmart Data....";
                         var bShift = db.BSmartShifts.FirstOrDefault(r => r.ReferenceNo == f.referenceNo);
 
                         if (bShift == null)
@@ -179,7 +202,7 @@ namespace WebService
                                     if (eq != null)
                                     {
                                         noAdded = false;
-                                        Console.WriteLine("Saving Fuel Oil No = " + f.referenceNo);
+                                       // Console.WriteLine("Saving Fuel Oil No = " + f.referenceNo);
 
                                         var Bfo = new BSmartShift
                                         {
@@ -199,8 +222,8 @@ namespace WebService
 
                                         db.Entry(Bfo).State = EntityState.Added;
                                         db.SaveChanges();
-
-                                        Console.WriteLine("Updating BSMART Shift" + f.referenceNo);
+                                        Addedcount++;
+                                        //   Console.WriteLine("Updating BSMART Shift" + f.referenceNo);
 
                                         //UPDATE BSMART
                                         WebRequest ShiftReq = WebRequest.Create(@"https://203.177.41.210/ShiftsByFlag?token=ef4372e23ce89967801809d2d6569c4b3719ef3bbe4e73866eb0712932f8693d&rowID=" + f.id + "&flag=1");
@@ -219,12 +242,12 @@ namespace WebService
                                             var _item = items.OrderBy(r => r.id).Where(r => r.detailNo == equip.detailNo && r.referenceNo == equip.referenceNo).ToList();
                                             if (_item != null && _item.Count() > 0)
                                             {
-                                                    Console.WriteLine("Saving Fuel Oil Details DetailNo = " + equip.detailNo);
+                                                 //   Console.WriteLine("Saving Fuel Oil Details DetailNo = " + equip.detailNo);
                                                     //DOWNLOAD COPY
                                                     var jEq = db.Equipments.FirstOrDefault(r=>r.No == equip.equipmentNo);
                                                     var jdriver = db.Drivers.FirstOrDefault(r => r.IdNumber == equip.driverIdNumber);
-                                                  
-                                                    var Bfod = new BSmartEquipment
+                                        Addedcount++;
+                                        var Bfod = new BSmartEquipment
                                                     {
                                                         DetailNo = equip.detailNo,
                                                         LocationNo = dis == null ? "N/A" : dis.LocationCode,
@@ -237,7 +260,7 @@ namespace WebService
                                                     db.Entry(Bfod).State = EntityState.Added;
                                                     db.SaveChanges();
 
-                                                    Console.WriteLine("Updating BSMART Equipment" + equip.detailNo);
+                                                  //  Console.WriteLine("Updating BSMART Equipment" + equip.detailNo);
 
                                                     //UPDATE BSMART EQUIPMENT
                                                     WebRequest EQReq = WebRequest.Create(@"https://203.177.41.210/EquipmentsByFlag?token=ef4372e23ce89967801809d2d6569c4b3719ef3bbe4e73866eb0712932f8693d&rowID=" + equip.id + "&flag=1");
@@ -253,7 +276,7 @@ namespace WebService
                                                
                                                     foreach (var i in _item)
                                                     {
-                                                        Console.WriteLine("Saving Fuel Oil Details Item ItemNo = " + i.itemNo);
+                                                      //  Console.WriteLine("Saving Fuel Oil Details Item ItemNo = " + i.itemNo);
                                                         //DOWNLOAD COPY
                                                         var jItem = db.Items.FirstOrDefault(r => r.No == i.itemNo);
                                                         var jcOMPcODE = db.Components.FirstOrDefault(r => r.Code == i.componentCode);
@@ -268,10 +291,10 @@ namespace WebService
                                                         };
                                                         db.Entry(Bsub).State = EntityState.Added;
                                                         db.SaveChanges();
-
-                                                        Console.WriteLine("Updating BSMART Item" + i.itemNo);
-                                                        //UPDATE BSMART ITEM
-                                                        WebRequest iTEMReq = WebRequest.Create(@"https://203.177.41.210/ItemsByFlag?token=ef4372e23ce89967801809d2d6569c4b3719ef3bbe4e73866eb0712932f8693d&rowID=" + i.id + "&flag=1");
+                                            Addedcount++;
+                                            //Console.WriteLine("Updating BSMART Item" + i.itemNo);
+                                            //UPDATE BSMART ITEM
+                                            WebRequest iTEMReq = WebRequest.Create(@"https://203.177.41.210/ItemsByFlag?token=ef4372e23ce89967801809d2d6569c4b3719ef3bbe4e73866eb0712932f8693d&rowID=" + i.id + "&flag=1");
                                                         iTEMReq.Method = "POST";
                                                         iTEMReq.Credentials = new NetworkCredential("bsmartfodl", "gu1@72%1A3Pb");
                                                         Stream iTEMStream = iTEMReq.GetRequestStream();
@@ -283,7 +306,7 @@ namespace WebService
                                             }
                                             else
                                             {
-                                                Console.WriteLine("No Item for  Fuel Oil Details DetailNo = " + equip.detailNo);
+                                               // Console.WriteLine("No Item for  Fuel Oil Details DetailNo = " + equip.detailNo);
                                             }
                                         }
 
@@ -292,7 +315,7 @@ namespace WebService
                         }
                         else
                         {
-                            Console.WriteLine("Updating Existing BSMART Shift" + f.referenceNo);
+                            //Console.WriteLine("Updating Existing BSMART Shift" + f.referenceNo);
                             //UPDATE BSMART
                             WebRequest ShiftReq = WebRequest.Create(@"https://203.177.41.210/ShiftsByFlag?token=ef4372e23ce89967801809d2d6569c4b3719ef3bbe4e73866eb0712932f8693d&rowID=" + f.id + "&flag=1");
                             ShiftReq.Method = "POST";
@@ -301,9 +324,9 @@ namespace WebService
                             requestStream.Close();
 
                             ShiftReq.GetResponse();
-                            
-                            //end update shift
 
+                            //end update shift
+                            Addedcount++;
                             CreateNewRef(equipment.Where(r => r.referenceNo == f.referenceNo).ToList(), items.Where(r => r.referenceNo == f.referenceNo).ToList());
 
                         }
@@ -311,20 +334,24 @@ namespace WebService
 
                     if (noAdded == true)
                     {
+                        errorMessage = "No header data to collect";
                         CreateNewRef(equipment, items);
                     }
                 }
                 else
                 {
+                    errorMessage = "No header data to collect";
                     CreateNewRef(equipment, items);
                 }
 
-     
+                errorMessage = "Task Completed";
             }        
             catch(Exception x)
             {
                 string err = x.InnerException == null ? x.Message : x.InnerException.InnerException == null ? x.InnerException.Message : x.InnerException.InnerException.Message;
-                System.IO.StreamWriter w = new System.IO.StreamWriter(@"D:\BSmartErr.txt");
+                errorMessage = err;
+
+               System.IO.StreamWriter w = new System.IO.StreamWriter(@"D:\BSmartErr.txt");
                 w.WriteLine("Error Date = " + DateTime.Now + " - Message = " + err);
                 w.Close();
             }
@@ -334,10 +361,11 @@ namespace WebService
             //DETAILS
             //System.IO.StreamWriter wEq = new System.IO.StreamWriter(@"D:\BSmartShiftWOEq.txt");
             int Line = 1;
-            int JRV = 0;
+           // int JRV = 0;
             var eq = equipment.ToList();
             if (eq != null && eq.Count() > 0 && items.Count()>0)
             {
+                errorMessage = "Collecting all BSmart Data....";
                 foreach (var equip in eq)
                 {
                     try
@@ -356,7 +384,8 @@ namespace WebService
                                 //DOWNLOAD COPY
                                 if (bShift.FuelOilId > 0)
                                 {
-                                    Console.WriteLine("Saving Fuel Oil No_ = " + equip.referenceNo);
+                                    Addedcount++;
+                                    //Console.WriteLine("Saving Fuel Oil No_ = " + equip.referenceNo);
                                     bShift = new BSmartShift
                                     {
                                         ReferenceNo = bShift.ReferenceNo + "-" + dataCount,
@@ -377,7 +406,7 @@ namespace WebService
                                     db.SaveChanges();
                                 }
 
-                                Console.WriteLine("Saving Fuel Oil Details DetailNo = " + equip.detailNo);
+                                //Console.WriteLine("Saving Fuel Oil Details DetailNo = " + equip.detailNo);
 
                                 //DOWNLOAD COPY
                                 var jEq = db.Equipments.FirstOrDefault(r => r.No == equip.equipmentNo);
@@ -397,7 +426,7 @@ namespace WebService
                                 db.SaveChanges();
 
                                 //UPDATE BSMART EQUIPMENT
-                                Console.WriteLine("Updating BSMART Equipment" + equip.detailNo);
+                                //Console.WriteLine("Updating BSMART Equipment" + equip.detailNo);
                                 WebRequest EQReq = WebRequest.Create(@"https://203.177.41.210/EquipmentsByFlag?token=ef4372e23ce89967801809d2d6569c4b3719ef3bbe4e73866eb0712932f8693d&rowID=" + equip.id + "&flag=1");
                                 EQReq.Method = "POST";
                                 EQReq.Credentials = new NetworkCredential("bsmartfodl", "gu1@72%1A3Pb");
@@ -417,7 +446,7 @@ namespace WebService
                                         var tblItem = db.BSmartItems.FirstOrDefault(r => r.OldId == i.id);
                                         if (tblItem == null)
                                         {
-                                            Console.WriteLine("Saving Fuel Oil Details Item ItemNo = " + i.itemNo);
+                                           // Console.WriteLine("Saving Fuel Oil Details Item ItemNo = " + i.itemNo);
                                             //DOWNLOAD COPY
                                             var jItem = db.Items.FirstOrDefault(r => r.No == i.itemNo);
                                             var jcOMPcODE = db.Components.FirstOrDefault(r => r.Code == i.componentCode);
@@ -433,7 +462,7 @@ namespace WebService
                                             db.Entry(Bsub).State = EntityState.Added;
                                             db.SaveChanges();
 
-                                            Console.WriteLine("Updating BSMART Item" + i.itemNo);
+                                            //Console.WriteLine("Updating BSMART Item" + i.itemNo);
                                             //UPDATE BSMART ITEM
                                             WebRequest iTEMReq = WebRequest.Create(@"https://203.177.41.210/ItemsByFlag?token=ef4372e23ce89967801809d2d6569c4b3719ef3bbe4e73866eb0712932f8693d&rowID=" + i.id + "&flag=1");
                                             iTEMReq.Method = "POST";
@@ -446,7 +475,7 @@ namespace WebService
                                         }
                                         else
                                         {
-                                            Console.WriteLine("Updating Existing BSMART Item" + i.itemNo);
+                                            //Console.WriteLine("Updating Existing BSMART Item" + i.itemNo);
                                             //UPDATE BSMART ITEM
                                             WebRequest iTEMReq = WebRequest.Create(@"https://203.177.41.210/ItemsByFlag?token=ef4372e23ce89967801809d2d6569c4b3719ef3bbe4e73866eb0712932f8693d&rowID=" + i.id + "&flag=1");
                                             iTEMReq.Method = "POST";
@@ -456,7 +485,7 @@ namespace WebService
 
                                             iTEMReq.GetResponse();
                                             //END UPDATE BSMART ITEM
-                                            Console.WriteLine("Existing ItemNo = " + i.itemNo);
+                                           // Console.WriteLine("Existing ItemNo = " + i.itemNo);
                                         }
                                     }                                     
                                 }
@@ -467,10 +496,10 @@ namespace WebService
                         }
                         else
                         {
-                                JRV= JRV+1;
-                        Console.WriteLine("TOTAL EQUIPMENT" + JRV);
+                          //      JRV= JRV+1;
+                       // Console.WriteLine("TOTAL EQUIPMENT" + JRV);
                         //UPDATE BSMART EQUIPMENT
-                        Console.WriteLine("Updating Existing BSMART Equipment" + equip.detailNo);
+                       // Console.WriteLine("Updating Existing BSMART Equipment" + equip.detailNo);
                                 WebRequest EQReq = WebRequest.Create(@"https://203.177.41.210/EquipmentsByFlag?token=ef4372e23ce89967801809d2d6569c4b3719ef3bbe4e73866eb0712932f8693d&rowID=" + equip.id + "&flag=1");
                                 EQReq.Method = "POST";
                                 EQReq.Credentials = new NetworkCredential("bsmartfodl", "gu1@72%1A3Pb");
@@ -478,16 +507,16 @@ namespace WebService
                                 EQStream.Close();
 
                                 EQReq.GetResponse();
-                        //END UPDATE BSMART EQUIPMENT
-
-                                if (_item != null && _item.Count() > 0)
+                            //END UPDATE BSMART EQUIPMENT
+                            Addedcount++;
+                            if (_item != null && _item.Count() > 0)
                                 {
                                     foreach (var i in _item)
                                     {
                                         var tblItem = db.BSmartItems.FirstOrDefault(r => r.OldId == i.id);
                                         if (tblItem == null)
                                         {
-                                            Console.WriteLine("Saving Fuel Oil Details Item ItemNo = " + i.itemNo);
+                                           // Console.WriteLine("Saving Fuel Oil Details Item ItemNo = " + i.itemNo);
                                             //DOWNLOAD COPY
                                             var jItem = db.Items.FirstOrDefault(r => r.No == i.itemNo);
                                             var jcOMPcODE = db.Components.FirstOrDefault(r => r.Code == i.componentCode);
@@ -503,7 +532,7 @@ namespace WebService
                                             db.Entry(Bsub).State = EntityState.Added;
                                             db.SaveChanges();
 
-                                            Console.WriteLine("Updating BSMART Item" + i.itemNo);
+                                          //  Console.WriteLine("Updating BSMART Item" + i.itemNo);
                                             //UPDATE BSMART ITEM
                                             WebRequest iTEMReq = WebRequest.Create(@"https://203.177.41.210/ItemsByFlag?token=ef4372e23ce89967801809d2d6569c4b3719ef3bbe4e73866eb0712932f8693d&rowID=" + i.id + "&flag=1");
                                             iTEMReq.Method = "POST";
@@ -516,7 +545,7 @@ namespace WebService
                                     }
                                         else
                                         {
-                                            Console.WriteLine("Updating Existing BSMART Item" + i.itemNo);
+                                           // Console.WriteLine("Updating Existing BSMART Item" + i.itemNo);
                                             //UPDATE BSMART ITEM
                                             WebRequest iTEMReq = WebRequest.Create(@"https://203.177.41.210/ItemsByFlag?token=ef4372e23ce89967801809d2d6569c4b3719ef3bbe4e73866eb0712932f8693d&rowID=" + i.id + "&flag=1");
                                             iTEMReq.Method = "POST";
@@ -526,7 +555,7 @@ namespace WebService
 
                                             iTEMReq.GetResponse();
                                             //END UPDATE BSMART ITEM
-                                            Console.WriteLine("Existing ItemNo = " + i.itemNo);
+                                            //Console.WriteLine("Existing ItemNo = " + i.itemNo);
                                         }
                                     }
                                 }
@@ -546,6 +575,7 @@ namespace WebService
             }
             else if(items!=null && items.Count() > 0)
             {
+                errorMessage = "Collecting all BSmart Data....";
                 foreach (var i in items)
                 {
                     var tblItem = db.BSmartItems.FirstOrDefault(r => r.OldId == i.id);
@@ -554,7 +584,7 @@ namespace WebService
                         var bsEq = db.BSmartEquipments.FirstOrDefault(r => r.DetailNo == i.detailNo);
                         if (bsEq != null)
                         {
-                            Console.WriteLine("Saving Fuel Oil Details Item ItemNo = " + i.itemNo);
+                            //Console.WriteLine("Saving Fuel Oil Details Item ItemNo = " + i.itemNo);
                             //DOWNLOAD COPY
                             var jItem = db.Items.FirstOrDefault(r => r.No == i.itemNo);
                             var jcOMPcODE = db.Components.FirstOrDefault(r => r.Code == i.componentCode);
@@ -569,10 +599,11 @@ namespace WebService
                             };
                             db.Entry(Bsub).State = EntityState.Added;
                             db.SaveChanges();
+                           
                         }
 
-
-                        Console.WriteLine("Updating BSMART Item" + i.itemNo);
+                        Addedcount++;
+                        //Console.WriteLine("Updating BSMART Item" + i.itemNo);
                         //UPDATE BSMART ITEM
                         WebRequest iTEMReq = WebRequest.Create(@"https://203.177.41.210/ItemsByFlag?token=ef4372e23ce89967801809d2d6569c4b3719ef3bbe4e73866eb0712932f8693d&rowID=" + i.id + "&flag=1");
                         iTEMReq.Method = "POST";
@@ -585,7 +616,7 @@ namespace WebService
                     }
                     else
                     {
-                        Console.WriteLine("Updating Existing BSMART Item" + i.itemNo);
+                        //Console.WriteLine("Updating Existing BSMART Item" + i.itemNo);
                         //UPDATE BSMART ITEM
                         WebRequest iTEMReq = WebRequest.Create(@"https://203.177.41.210/ItemsByFlag?token=ef4372e23ce89967801809d2d6569c4b3719ef3bbe4e73866eb0712932f8693d&rowID=" + i.id + "&flag=1");
                         iTEMReq.Method = "POST";
@@ -594,8 +625,9 @@ namespace WebService
                         iTEMStream.Close();
 
                         iTEMReq.GetResponse();
+                        Addedcount++;
                         //END UPDATE BSMART ITEM
-                        Console.WriteLine("Existing ItemNo = " + i.itemNo);
+                        //Console.WriteLine("Existing ItemNo = " + i.itemNo);
                     }
                 }
             }

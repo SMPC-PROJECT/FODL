@@ -14399,11 +14399,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "D:\\Live Project 02212024\\Live Project\\FODL\\FODL\\FODL\\FODLSystem\\FODLSystem.csproj",
+      "projectUniqueName": "D:\\SYSTEMS\\FODL\\FODL\\FODLSystem\\FODLSystem.csproj",
       "projectName": "FODLSystem",
-      "projectPath": "D:\\Live Project 02212024\\Live Project\\FODL\\FODL\\FODL\\FODLSystem\\FODLSystem.csproj",
+      "projectPath": "D:\\SYSTEMS\\FODL\\FODL\\FODLSystem\\FODLSystem.csproj",
       "packagesPath": "C:\\Users\\jrventura\\.nuget\\packages\\",
-      "outputPath": "D:\\Live Project 02212024\\Live Project\\FODL\\FODL\\FODL\\FODLSystem\\obj\\",
+      "outputPath": "D:\\SYSTEMS\\FODL\\FODL\\FODLSystem\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder"

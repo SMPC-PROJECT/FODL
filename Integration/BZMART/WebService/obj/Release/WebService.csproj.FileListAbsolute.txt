@@ -12,3 +12,16 @@ D:\Live Project 02212024\Live Project\FODL\iNTEGRATION\BZMART\WebService\obj\Rel
 D:\Live Project 02212024\Live Project\FODL\iNTEGRATION\BZMART\WebService\obj\Release\WebService.csproj.CopyComplete
 D:\Live Project 02212024\Live Project\FODL\iNTEGRATION\BZMART\WebService\obj\Release\WebService.exe
 D:\Live Project 02212024\Live Project\FODL\iNTEGRATION\BZMART\WebService\obj\Release\WebService.pdb
+D:\SYSTEMS\FODL\Integration\BZMART\WebService\bin\Release\WebService.exe.config
+D:\SYSTEMS\FODL\Integration\BZMART\WebService\bin\Release\WebService.exe
+D:\SYSTEMS\FODL\Integration\BZMART\WebService\bin\Release\WebService.pdb
+D:\SYSTEMS\FODL\Integration\BZMART\WebService\bin\Release\EntityFramework.dll
+D:\SYSTEMS\FODL\Integration\BZMART\WebService\bin\Release\EntityFramework.SqlServer.dll
+D:\SYSTEMS\FODL\Integration\BZMART\WebService\bin\Release\Newtonsoft.Json.dll
+D:\SYSTEMS\FODL\Integration\BZMART\WebService\bin\Release\EntityFramework.xml
+D:\SYSTEMS\FODL\Integration\BZMART\WebService\bin\Release\EntityFramework.SqlServer.xml
+D:\SYSTEMS\FODL\Integration\BZMART\WebService\bin\Release\Newtonsoft.Json.xml
+D:\SYSTEMS\FODL\Integration\BZMART\WebService\obj\Release\WebService.csproj.CoreCompileInputs.cache
+D:\SYSTEMS\FODL\Integration\BZMART\WebService\obj\Release\WebService.csproj.CopyComplete
+D:\SYSTEMS\FODL\Integration\BZMART\WebService\obj\Release\WebService.exe
+D:\SYSTEMS\FODL\Integration\BZMART\WebService\obj\Release\WebService.pdb

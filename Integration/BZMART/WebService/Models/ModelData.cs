@@ -235,6 +235,7 @@ namespace WebService.Models
         public string Status { get; set; } 
         public DateTime DateModified { get; set; }
     }
+
     #endregion
 
     #region BSMART
