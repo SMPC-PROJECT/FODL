@@ -1,0 +1,23 @@
+F:\ASP PROJECT\Live Project\FODL\iNTEGRATION\WebService - NAV\WebService\bin\Debug\WebService.exe.config
+F:\ASP PROJECT\Live Project\FODL\iNTEGRATION\WebService - NAV\WebService\bin\Debug\WebService.exe
+F:\ASP PROJECT\Live Project\FODL\iNTEGRATION\WebService - NAV\WebService\bin\Debug\WebService.pdb
+F:\ASP PROJECT\Live Project\FODL\iNTEGRATION\WebService - NAV\WebService\bin\Debug\EntityFramework.dll
+F:\ASP PROJECT\Live Project\FODL\iNTEGRATION\WebService - NAV\WebService\bin\Debug\EntityFramework.SqlServer.dll
+F:\ASP PROJECT\Live Project\FODL\iNTEGRATION\WebService - NAV\WebService\bin\Debug\EntityFramework.xml
+F:\ASP PROJECT\Live Project\FODL\iNTEGRATION\WebService - NAV\WebService\bin\Debug\EntityFramework.SqlServer.xml
+F:\ASP PROJECT\Live Project\FODL\iNTEGRATION\WebService - NAV\WebService\obj\Debug\WebService.csprojAssemblyReference.cache
+F:\ASP PROJECT\Live Project\FODL\iNTEGRATION\WebService - NAV\WebService\obj\Debug\WebService.csproj.CoreCompileInputs.cache
+F:\ASP PROJECT\Live Project\FODL\iNTEGRATION\WebService - NAV\WebService\obj\Debug\WebService.csproj.CopyComplete
+F:\ASP PROJECT\Live Project\FODL\iNTEGRATION\WebService - NAV\WebService\obj\Debug\WebService.exe
+F:\ASP PROJECT\Live Project\FODL\iNTEGRATION\WebService - NAV\WebService\obj\Debug\WebService.pdb
+D:\Live Project 02212024\Live Project\FODL\iNTEGRATION\WebService - NAV\WebService\bin\Debug\WebService.exe.config
+D:\Live Project 02212024\Live Project\FODL\iNTEGRATION\WebService - NAV\WebService\bin\Debug\WebService.exe
+D:\Live Project 02212024\Live Project\FODL\iNTEGRATION\WebService - NAV\WebService\bin\Debug\WebService.pdb
+D:\Live Project 02212024\Live Project\FODL\iNTEGRATION\WebService - NAV\WebService\bin\Debug\EntityFramework.dll
+D:\Live Project 02212024\Live Project\FODL\iNTEGRATION\WebService - NAV\WebService\bin\Debug\EntityFramework.SqlServer.dll
+D:\Live Project 02212024\Live Project\FODL\iNTEGRATION\WebService - NAV\WebService\bin\Debug\EntityFramework.xml
+D:\Live Project 02212024\Live Project\FODL\iNTEGRATION\WebService - NAV\WebService\bin\Debug\EntityFramework.SqlServer.xml
+D:\Live Project 02212024\Live Project\FODL\iNTEGRATION\WebService - NAV\WebService\obj\Debug\WebService.csproj.CoreCompileInputs.cache
+D:\Live Project 02212024\Live Project\FODL\iNTEGRATION\WebService - NAV\WebService\obj\Debug\WebService.csproj.CopyComplete
+D:\Live Project 02212024\Live Project\FODL\iNTEGRATION\WebService - NAV\WebService\obj\Debug\WebService.exe
+D:\Live Project 02212024\Live Project\FODL\iNTEGRATION\WebService - NAV\WebService\obj\Debug\WebService.pdb

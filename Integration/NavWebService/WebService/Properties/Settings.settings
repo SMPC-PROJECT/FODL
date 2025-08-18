@@ -1,0 +1,15 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="WebService.Properties" GeneratedClassName="Settings">
+  <Profiles />
+  <Settings>
+    <Setting Name="WebService_APT_NavAccess" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">http://aprodite.semiraramining.net:7057/BC130_SMPC_TEST/WS/Semirara/Codeunit/NavAccess</Value>
+    </Setting>
+    <Setting Name="NavPass" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">M1ntch0c0l@t3</Value>
+    </Setting>
+    <Setting Name="NavUser" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">Semiraramining\HANDSHAKE</Value>
+    </Setting>
+  </Settings>
+</SettingsFile>
